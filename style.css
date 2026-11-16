@@ -1,10 +1,34 @@
 
-*{
-    font-family: Arial, sans-serif;
-    color: white;
+/* ================================
+   PALETTE GLOBALE
+================================ */
+
+:root {
+    --background: #101722;
+    --surface: #1b2635;
+    --surface-light: #253448;
+    --primary: #4f8cff;
+    --primary-hover: #70a4ff;
+    --secondary: #20c5b5;
+    --success: #16a085;
+    --danger: #e05260;
+    --text: #edf3fc;
+    --text-muted: #a6b4c8;
+    --border: #35465d;
 }
-body{
-    background-color: rgb(31, 31, 31);
+
+/* ================================
+   BASE
+================================ */
+
+* {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #101722, #172438);
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -12,114 +36,241 @@ body{
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20px;
-    box-sizing: border-box;
+    padding: 25px;
 }
 
-/*
-    container = Juste pour alligner horizontalement
-    quoique ce soit avec cette class
-*/
-.container{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+/* ================================
+   TITRE
+================================ */
 
-#Title{
-    background-color: rgb(0, 61, 121);
-    font-style: italic;
-    font-family: 'Consolas', 'Monaco', 'Courier New', Courier, monospace;
-    color: white;
-    align-items: center;
+#Title {
+    background: var(--surface);
+    color: var(--text);
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
     text-align: center;
-    padding: 20px;
+    padding: 22px 35px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    border-bottom: 4px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-#makerinput{
+/* ================================
+   ZONE DE SAISIE
+================================ */
+
+.input {
+    width: 100%;
+    max-width: 420px;
+}
+
+.input p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#makerinput {
     width: 100%;
     max-width: 400px;
-    height: 50px;
-    box-sizing: border-box;
-    background-color: rgb(49, 47, 44);
+    height: 55px;
+    padding: 0 18px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+    outline: none;
+}
+
+#makerinput::placeholder {
+    color: #8292a9;
+}
+
+#makerinput:focus {
+    border-color: var(--primary);
+    outline: 2px solid rgba(79, 140, 255, 0.2);
+}
+
+/* ================================
+   BOUTONS PRINCIPAUX
+================================ */
+
+button {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+#Savebtn,
+#Submitbtn {
+    min-width: 110px;
+    padding: 13px 20px;
+    margin: 8px 5px;
+    font-size: 18px;
+    border-radius: 12px;
     color: white;
-    font-weight: bold;
-    border-color: white;
-    text-align: center;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
 }
-#Savebtn{
-    background-color: rgb(40, 123, 205);
-    font-size: 30px;
-    padding: 10px;
-    border-radius: 10px;
-    width: 110px;   
+
+#Savebtn {
+    background-color: var(--primary);
 }
-#Submitbtn{
-    background-color: green;
+
+#Savebtn:hover {
+    background-color: var(--primary-hover);
+}
+
+#Submitbtn {
+    background-color: var(--success);
+}
+
+#Submitbtn:hover {
+    background-color: #20b997;
+}
+
+/* ================================
+   ZONE D'IMPORTATION
+================================ */
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 12px;
+}
+
+#importFile {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    background-color: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+    font-size: 13px;
+}
+
+#importFile::file-selector-button {
+    background-color: var(--surface-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    margin-right: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#Importbtn {
+    background-color: #e58a52;
     color: white;
-    font-size: 30px;
-    padding: 10px;
-    border-radius: 10px;
+    width: 105px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 0 12px 12px 0;
 }
 
-/*  ======= Import Button Zone ======  */
-#Importbtn{
-    background-color: coral;
-    width: 100px;
-    font-size: 20px;
-    padding: 10px;
-    padding-top: 17px;
-    padding-bottom: 17px;
-    font-weight: bold;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    
-}
-#importFile{
-    padding: 20px;
-    min-width: 100px;
-    max-width: 500px;
-    background-color: rgb(54, 53, 53);
-    border-radius: 15px;
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+#Importbtn:hover {
+    background-color: #f09b64;
 }
 
-/*  ======= Display Flashcards ======= */
+/* ================================
+   AFFICHAGE DES FLASHCARDS
+================================ */
 
-.input{
-    max-width: 350px;
-
-}
-.output{
-    /*display: flex;    devient lorsque le quiz est commencé*/
+.output {
     display: none;
     flex-direction: column;
-    background-color: gray;
-    padding: 20px;
-    width: calc(100% - 50px); /* largeur de la page - 50 pixels (marge)*/
+    background-color: var(--surface);
+    padding: 22px;
+    width: calc(100% - 50px);
     height: calc(100% - 50px);
     min-height: 300px;
+    border: 1px solid var(--border);
     border-radius: 20px;
-    position: absolute; /* pour pouvoir supperposer au dessus des autres éléments */
+    position: absolute;
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
-#display{
-    color: black;
-    font-size: large;
-    font-family: Arial;
-    padding: 20px;
-    padding: 20px;
+#display {
+    background-color: #edf3fc;
+    color: #172438;
+    font-size: 22px;
+    font-weight: 600;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    padding: 25px;
     width: 100%;
     height: 100%;
-    flex: 0.95;            /* prends toute la place disponible*/
-    border-radius: 20px;
-    box-sizing: border-box;     /*prends en compte les dimentions de la box pour Width et height*/
+    flex: 0.95;
+    border-radius: 15px;
+    border: none;
+    box-sizing: border-box;
 }
-#closedisplaybtn{
-    background-color: red;
+
+#closedisplaybtn {
+    background-color: var(--danger);
     color: white;
-    padding: 10px;
+    padding: 13px;
     width: 100%;
     margin-top: auto;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#closedisplaybtn:hover {
+    background-color: #f06b77;
+}
+
+/* ================================
+   ACCESSIBILITÉ
+================================ */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media screen and (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    #Title {
+        font-size: 23px;
+        padding: 18px 20px;
+    }
+
+    #Savebtn,
+    #Submitbtn {
+        font-size: 16px;
+        min-width: 95px;
+    }
+
+    .output {
+        width: calc(100% - 30px);
+        height: calc(100% - 30px);
+        padding: 15px;
+    }
+
+    #display {
+        font-size: 18px;
+    }
 }
