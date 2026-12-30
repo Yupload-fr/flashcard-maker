@@ -1,12 +1,19 @@
-
 // Variables
 
 let currentCard = 0;
-let showingAnswer = false; // devient vrai quand l'on doit montrer la réponse
-let flashcards = []
+let showingAnswer = false; // becomes true when the answer needs to be shown
+let flashcards = [];
+let Mode = "field";
+
+const makerinput = document.getElementById("makerinput");
+
+const textEntry_Div = document.getElementById("textEntry_Div");
+const fieldEntry_Div = document.getElementById("fieldEntry_Div");
+
+const FieldRows = document.getElementById("FieldRowsDiv");
 
 /*
-    fonction qui crée la variable flashcards à partir de la zone de texte
+    function that creates the flashcards variable from the text area
 
 let flashcards = [
     ["What is 1+1?", "2"],
@@ -14,20 +21,110 @@ let flashcards = [
     ["What color is the sky?", "Blue"]
 ];
 */
-function makecard(){ // => boutton submit
-    let input = document.getElementById("makerinput").value;
+function changeMode(){  
+    readFlashcard();
 
-    flashcards = input.split(";").map(card => {
-        let [question, answer] = card.split("==");
-        return [ question, answer ];
-    });
+    if (textEntry_Div.style.display === "flex"){ // if Mode === "field"
+        textEntry_Div.style.display = "none";
+        fieldEntry_Div.style.display = "flex";
+        Mode = "field";
+        FieldRows.innerHTML = "";
+        for (let [question, answer] of flashcards){
+            AddField(question, answer);
+        }
+    } else {
+        textEntry_Div.style.display = "flex";   // if Mode === "text"
+        fieldEntry_Div.style.display = "none";
+        Mode = "text";
+        makerinput.value = FormatFlashcards();
+    }   
+}
 
-    console.log(flashcards);
+function AddField(q = "", a = ""){
+    const row = document.createElement("div");
+    row.className = "row_Div";
     
+    const question = document.createElement("input");
+    question.type = "text";
+    question.className = "style_input";
+    question.placeholder = "question";
+
+    const answer = document.createElement("input");
+    answer.type = "text";
+    answer.className = "style_input";
+    answer.placeholder = "answer";
+
+    const deleteRow = document.createElement("input");
+    deleteRow.type = "button";
+    deleteRow.value = "x";
+    deleteRow.className = "deleteRowbtn";
+
+    const br = document.createElement("br");
+
+    row.appendChild(question);
+    row.appendChild(answer);
+    row.appendChild(deleteRow);
+
+
+    FieldRows.appendChild(row);
+    FieldRows.appendChild(br);
+
+    deleteRow.addEventListener( "click", () => {
+        row.remove();
+        br.remove();
+    })
+
+    question.value = q;
+    answer.value = a;
+}
+
+function FormatFlashcards(){ // turn [question, answer] -----> "question == answer"
+    return flashcards.map(
+        ([question, answer]) => `${question} == ${answer}`
+    ).join(" ; ");
+}
+
+// if field : flashcard = fields values
+// if text  : flashcard = textEntry value
+function readFlashcard(){
+    // If text Mode
+    if (Mode === "text"){
+        let input = makerinput.value;
+
+        flashcards = input.split(";")
+        .filter(card => card.includes("=="))
+        .map(card => {
+            let [question, answer] = card.split("==");
+            return [question.trim(), answer.trim()];    
+        });
+
+        console.log(flashcards);
+
+    }
+    // If Field Mode
+    else {
+        const rows = FieldRows.querySelectorAll(".row_Div");
+        flashcards = [];   // start empty
+
+        for (let row of rows) {
+            const inputs = row.querySelectorAll(".style_input");
+            // inputs[0] is the question, inputs[1] is the answer
+            let [question, answer] = [inputs[0].value, inputs[1].value];
+
+            flashcards.push([question, answer]);
+        }
+        console.log(flashcards);
+    }
+}
+
+function makeCard(){ // => submit button
+
+    readFlashcard();
+
     // Reset the flashcard system
     currentCard = 0;
     showingAnswer = false;
-    // affiche les flashcards
+    // Display the flashcards
     document.getElementById("output").style.display = "flex";
 }
 
@@ -43,23 +140,23 @@ function nextCard() {
     if (currentCard >= flashcards.length) {
         currentCard = 0;
     }
-    
+
     if (showingAnswer == false) {
-        // Montre la question
+        // Show the question
         document.getElementById("display").textContent =
             flashcards[currentCard][0];
 
         showingAnswer = true;
 
     } else {
-        // Montre la réponse
+        // Show the answer
         document.getElementById("display").textContent =
             flashcards[currentCard][1];
 
         showingAnswer = false;
         currentCard++;
 
-        // Reviens au début quand toutes les flashcards sont utilisés
+        // Go back to the beginning when all flashcards have been used
         if (currentCard >= flashcards.length) {
             currentCard = 0;
         }
@@ -71,62 +168,68 @@ function closedisplay(){
 }
 
 function saveFlashcard() {
-    // aller sur ChatGPT pour explication détaillée
-    // Récupère le texte écrit dans l'input HTML
-    let input = document.getElementById("makerinput").value;
+    // Retrieve the text entered in the HTML input
+    readFlashcard();
+    // --------------- My own code for Modes ---------------
+    // original :let input = makerinput.value;
+    
+    let textToSave = FormatFlashcards();
 
-    // Crée un objet Blob contenant notre texte.
-    // "text/plain" indique qu'il s'agit de texte brut.
-    let blob = new Blob([input], { type: "text/plain" });
+    // Create a Blob object containing our text.
+    // "text/plain" indicates that it is plain text.
+    let blob = new Blob([textToSave], { type: "text/plain" });
 
-    // Crée une URL temporaire qui permet d'accéder au contenu du Blob.
+    // Create a temporary URL that allows access to the Blob's content.
     let url = URL.createObjectURL(blob);
 
-    // Crée un élément HTML <a> (un lien), sans l'afficher sur la page.
+    // Create an HTML <a> element (a link) without displaying it on the page.
     let a = document.createElement("a");
 
-    // Définit la destination du lien : notre Blob.
+    // Set the link destination to our Blob.
     a.href = url;
 
-    // --------mon propre code pour choisir le nom du fichier-------------
-    let filename = prompt("Entrez un nom pour le fichier pour le sauvegarder");
-    
+    // --------My own code for choosing the file name-------------
+    let filename = prompt("Enter a name for the file to save");
+
+    if (!filename) return;
+
     if (confirm("Confirm " + filename + ".txt ?")){
         alert("Confirmed : " + filename + ".txt saved in Downloads");
     } else {
         alert("Canceled successfully : no file saved");
-        return; // arrête la fonction
+        return; // stops the function
     }
 
-    // Définit le nom du fichier qui sera téléchargé.
+    // Set the name of the file that will be downloaded.
     a.download = (filename + ".txt");
 
-    // Simule un clic sur le lien pour déclencher le téléchargement.
+    // Simulate a click on the link to trigger the download.
     a.click();
 
-    // Supprime l'URL temporaire pour libérer les ressources utilisées.
+    // Remove the temporary URL to free up the resources being used.
     URL.revokeObjectURL(url);
 }
 
 function importFlashcard() {
 
-    // Récupère le fichier sélectionné par l'utilisateur
+    // Retrieve the file selected by the user
     let file = document.getElementById("importFile").files[0];
 
-    // Vérifie qu'un fichier a bien été sélectionné
+    // Check whether a file has been selected
     if (!file) return;
 
-    // Crée un lecteur de fichiers
+    // Create a file reader
     let reader = new FileReader();
-
-    // Définit ce qui se passe lorsque le fichier est lu
+    
+    // Define what happens when the file is read
     reader.onload = function() {
 
-        // Place le contenu du fichier dans makerinput
-        document.getElementById("makerinput").value = reader.result;
+        // Put the file's content into makerinput
+        if (Mode === "field") changeMode();
+        makerinput.value = reader.result;
 
     };
 
-    // Lit le contenu du fichier sous forme de texte
+    // Read the file's content as text
     reader.readAsText(file);
 }
