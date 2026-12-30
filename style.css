@@ -1,6 +1,6 @@
 
 /* ================================
-   PALETTE GLOBALE
+   GLOBAL COLORS
 ================================ */
 
 :root {
@@ -11,10 +11,16 @@
     --primary-hover: #70a4ff;
     --secondary: #20c5b5;
     --success: #16a085;
+    --tertiary: #d6a33c;
+    --tertiary-hover: #f8c45d;
     --danger: #e05260;
     --text: #edf3fc;
     --text-muted: #a6b4c8;
     --border: #35465d;
+    --normalTextSize: clamp(10px, 4vw, 15px);
+    --BigTextSize: clamp(15px, 6vw, 20px);
+    --depthColor: #243449;
+    --lightRed: #a33e3e;
 }
 
 /* ================================
@@ -40,7 +46,23 @@ body {
 }
 
 /* ================================
-   TITRE
+   TOOL
+================================ */
+.customContainer{
+    width: 100%;
+    padding: 0 18px;
+    background-color: var(--depthColor);
+    color: var(--text);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+
+
+/* ================================
+   TITLE
 ================================ */
 
 #Title {
@@ -59,8 +81,26 @@ body {
 }
 
 /* ================================
-   ZONE DE SAISIE
+   Imput Zone
 ================================ */
+#textEntry_Div{
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: baseline;
+}
+#fieldEntry_Div{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: baseline;
+}
+
+.row_Div{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
 
 .input {
     width: 100%;
@@ -97,8 +137,32 @@ body {
     outline: 2px solid rgba(79, 140, 255, 0.2);
 }
 
+.style_input {
+    width: 100%;
+    max-width: 400px;
+    height: 55px;
+    padding: 0 18px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+    outline: none;
+}
+
+.style_input::placeholder {
+    color: #8292a9;
+}
+
+.style_input:focus {
+    border-color: var(--primary);
+    outline: 2px solid rgba(79, 140, 255, 0.2);
+}
+
 /* ================================
-   BOUTONS PRINCIPAUX
+   Main Buttons
 ================================ */
 
 button {
@@ -109,15 +173,43 @@ button {
     outline: none;
 }
 
+#toolButtonsDiv{
+    display: flex;
+    flex-wrap: wrap;
+}
+
 #Savebtn,
-#Submitbtn {
+#Submitbtn,
+#changeModebtn,
+#Addbtn{
+    flex: 1 1 auto;
+    width: auto;
     min-width: 110px;
     padding: 13px 20px;
     margin: 8px 5px;
-    font-size: 18px;
+    font-size: var(--normalTextSize);
     border-radius: 12px;
     color: white;
     box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.deleteRowbtn{
+    background-color: var(--danger);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+    font-size: var(--BigTextSize);
+    color: white;
+    border-radius: 12px;
+    flex: 1 1 auto;
+    width: 100px;
+}
+.deleteRowbtn:hover{
+    background-color: var(--lightRed);
+}
+
+#Addbtn{
+    background-color: var(--lightRed);
+    width: 100%;
+    margin:  8px 0;
 }
 
 #Savebtn {
@@ -136,8 +228,17 @@ button {
     background-color: #20b997;
 }
 
+#changeModebtn {
+    background-color: var(--tertiary);
+}
+
+#changeModebtn:hover {
+    background-color: var(--tertiary-hover);
+}
+
+
 /* ================================
-   ZONE D'IMPORTATION
+   import Zonz
 ================================ */
 
 .container {
@@ -157,7 +258,7 @@ button {
     border: 1px solid var(--border);
     border-right: none;
     border-radius: 12px 0 0 12px;
-    font-size: 13px;
+    font-size: var(--normalTextSize);
 }
 
 #importFile::file-selector-button {
@@ -176,7 +277,7 @@ button {
     color: white;
     width: 105px;
     padding: 12px;
-    font-size: 16px;
+    font-size: var(--normalTextSize);
     font-weight: 700;
     border-radius: 0 12px 12px 0;
 }
@@ -186,7 +287,7 @@ button {
 }
 
 /* ================================
-   AFFICHAGE DES FLASHCARDS
+   flashcard display
 ================================ */
 
 .output {
@@ -257,13 +358,13 @@ input:focus-visible {
         font-size: 23px;
         padding: 18px 20px;
     }
-
+    /*
     #Savebtn,
     #Submitbtn {
         font-size: 16px;
         min-width: 95px;
     }
-
+    */
     .output {
         width: calc(100% - 30px);
         height: calc(100% - 30px);
