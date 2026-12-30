@@ -1,41 +1,67 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <link rel="stylesheet" href="style.css">
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0", lang="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
-    
-    <!-- Titre + instructions (MENU)-->
+<body>    
+    <!-- title + instructions -->
 
     <h1 id="Title">CUSTOM FLASHCARDS</h1>
+    <br>
     <div class="input">
-        <p>text to flashcard (AI recommended)</p>
-        <p>forme : question1 == answer2 ; question2 == answer2 </p>
-        <p>Exporting : make sure user input has your questions and answers
-            else it will make an empty file
-        </p>
+        <!-- text entry-->
+        
+        <div class="customContainer" id="textEntry_Div">
+            <p>text to flashcard (AI recommended)</p>
+            <p>form : question1 == answer2 ; question2 == answer2 </p>
+            <p>Exporting : make sure user input has your questions and answers
+                else it will make an empty file
+            </p>
+            
+            <input type="text" placeholder="Enter flashcard text" id="makerinput">
+        </div>
+        <!-- field entry-->
+        <div class="customContainer" id="fieldEntry_Div">
+            <p>updated version: enter questions and answers 
+                in designated fields</p>
+            
+            <!-- text entry-->
+            <div id="FieldRowsDiv">
+                <!--
+                <div class="row_Div">
+                    <input type="text" placeholder="question" class="style_input">
+                    <input type="text" placeholder="answer" class="style_input">
+                </div>
+                -->
+                
+                
+            </div>
+            <button id="Addbtn" onclick="AddField()">Add</button>
+        </div>
+        
+        <br>
 
-        <!-- entrée textuelle -->   
+        <!-- Tool buttons -->   
+        <div class="customContainer">
 
-        <input type="text" placeholder="Enter flashcard text" id="makerinput">
-
-        <!-- boutton Terminer (définis variable flashcards) -->   
-
-        <p>
-        <button onclick="saveFlashcard()" id="Savebtn">Save</button>
-        <button onclick="makecard()" id="Submitbtn">Submit</button>
-        </p>
-
-        <div class="container">
-        <input type="file" id="importFile" accept=".txt">
-        <button onclick="importFlashcard()" id="Importbtn">Import</button>
+            <div id="toolButtonsDiv">
+            <button onclick="saveFlashcard()" id="Savebtn">Save</button>
+            <button onclick="makeCard()" id="Submitbtn">Submit</button>
+            <button onclick="changeMode()" id="changeModebtn">change Mode</button>
+            </div>
+            
+            <div class="container">
+            <input type="file" id="importFile" accept=".txt">
+            <button onclick="importFlashcard()" id="Importbtn">Import</button>
+            </div>
         </div>
 
     </div>
 
-    <!-- Output : questions réponses -->
+    <!-- Output : questions + answers -->
 
     <div class="output" id="output">
         <button id="display" onclick="nextCard()">Your Questions and Answers Here</button>
@@ -47,3 +73,5 @@
     <!---====================lien script=================== --->
     <script src="script.js"></script>
 </body>
+
+</html>
